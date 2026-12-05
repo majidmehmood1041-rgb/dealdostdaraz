@@ -19,6 +19,12 @@ import { notFound, errorHandler } from './middleware/error.js';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
 
+app.get("/", (req, res) => {
+  res.json({
+    message: "DealDost Backend is running successfully!"
+  });
+});
+
 app.set('trust proxy', 1);
 app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 app.use(cors({
@@ -56,3 +62,5 @@ const PORT = process.env.PORT || 5000;
 connectDB().then(() => {
   app.listen(PORT,"0.0.0.0", () => console.log(`API running on http://localhost:${PORT}`));
 });
+
+export default app;
