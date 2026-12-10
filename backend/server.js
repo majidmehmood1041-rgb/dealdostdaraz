@@ -25,6 +25,10 @@ app.get("/", (req, res) => {
   });
 });
 
+// app.use(cors({
+//   origin : [ ""]
+// }))
+
 app.set('trust proxy', 1);
 app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 app.use(cors({
@@ -37,7 +41,7 @@ if (process.env.NODE_ENV !== 'production') app.use(morgan('dev'));
 // Brute-force protection on login / signup
 app.use('/api/auth', rateLimit({ windowMs: 15 * 60 * 1000, max: 100, standardHeaders: true, legacyHeaders: false }));
 
-app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+// app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
 app.use('/api/auth', authRoutes);
